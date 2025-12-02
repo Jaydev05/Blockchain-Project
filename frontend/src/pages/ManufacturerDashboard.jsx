@@ -70,12 +70,13 @@ const ManufacturerDashboard = ({ user }) => {
   };
 
   const handleTransfer = async (productId) => {
-    if (!selectedDistributor) {
+    const selectedDistributorId = selectedDistributors[productId];
+    if (!selectedDistributorId) {
       toast.error("Please select a distributor");
       return;
     }
 
-    const distributor = distributors.find(d => d.id === selectedDistributor);
+    const distributor = distributors.find(d => d.id === selectedDistributorId);
     
     try {
       await axios.post(`${API}/products/transfer`, {
@@ -87,8 +88,11 @@ const ManufacturerDashboard = ({ user }) => {
       });
       
       toast.success("Product transferred to distributor");
-      setTransferProductId(null);
-      setSelectedDistributor("");
+      setSelectedDistributors(prev => {
+        const updated = { ...prev };
+        delete updated[productId];
+        return updated;
+      });
       fetchProducts();
     } catch (error) {
       console.error(error);
