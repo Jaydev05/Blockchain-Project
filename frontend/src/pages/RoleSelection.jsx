@@ -29,13 +29,27 @@ const RoleSelection = ({ setCurrentUser }) => {
     }
 
     try {
-      const response = await axios.post(`${API}/users`, {
-        name,
-        role: selectedRole
-      });
+      // First check if user already exists
+      const usersResponse = await axios.get(`${API}/users`);
+      const existingUser = usersResponse.data.find(
+        u => u.name.toLowerCase() === name.toLowerCase() && u.role === selectedRole
+      );
+
+      let userData;
+      if (existingUser) {
+        userData = existingUser;
+        toast.success(`Welcome back ${name}!`);
+      } else {
+        // Create new user if doesn't exist
+        const response = await axios.post(`${API}/users`, {
+          name,
+          role: selectedRole
+        });
+        userData = response.data;
+        toast.success(`Welcome ${name}!`);
+      }
       
-      setCurrentUser(response.data);
-      toast.success(`Welcome ${name}!`);
+      setCurrentUser(userData);
       
       if (selectedRole === "Manufacturer") {
         navigate("/manufacturer");
@@ -46,7 +60,7 @@ const RoleSelection = ({ setCurrentUser }) => {
       }
     } catch (error) {
       console.error(error);
-      toast.error("Failed to create user");
+      toast.error("Failed to login");
     }
   };
 
