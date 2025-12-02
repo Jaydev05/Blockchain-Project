@@ -207,7 +207,10 @@ const ManufacturerDashboard = ({ user }) => {
                 <CardContent>
                   {!product.distributor_id && (
                     <div className="space-y-3">
-                      <Select value={selectedDistributor} onValueChange={setSelectedDistributor}>
+                      <Select 
+                        value={selectedDistributors[product.id] || ""} 
+                        onValueChange={(value) => setSelectedDistributors(prev => ({ ...prev, [product.id]: value }))}
+                      >
                         <SelectTrigger data-testid={`select-distributor-${product.id}`}>
                           <SelectValue placeholder="Select Distributor" />
                         </SelectTrigger>
