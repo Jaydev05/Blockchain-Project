@@ -13,7 +13,7 @@ const API = `${BACKEND_URL}/api`;
 const DistributorDashboard = ({ user }) => {
   const [products, setProducts] = useState([]);
   const [retailers, setRetailers] = useState([]);
-  const [selectedRetailer, setSelectedRetailer] = useState("");
+  const [selectedRetailers, setSelectedRetailers] = useState({});
   const navigate = useNavigate();
 
   useEffect(() => {
