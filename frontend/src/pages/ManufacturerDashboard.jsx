@@ -18,8 +18,7 @@ const ManufacturerDashboard = ({ user }) => {
   const [distributors, setDistributors] = useState([]);
   const [newProduct, setNewProduct] = useState({ name: "", batch: "", quantity: "" });
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [selectedDistributor, setSelectedDistributor] = useState("");
-  const [transferProductId, setTransferProductId] = useState(null);
+  const [selectedDistributors, setSelectedDistributors] = useState({});
   const navigate = useNavigate();
 
   useEffect(() => {
